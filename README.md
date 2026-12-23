@@ -1,5 +1,5 @@
 <img width="1415" height="821" alt="Screenshot 2026-12-23 at 16 04 57" src="https://github.com/user-attachments/assets/85507667-c16c-459f-b0e6-8a08f8fb5483" />
-# 🇺🇦 Gl1ch Overlay Translator UKRAINE
+# 🇺🇦 Overlay Translator UKRAINE
 
 **Real-time Ukrainian game translator for macOS**
 
