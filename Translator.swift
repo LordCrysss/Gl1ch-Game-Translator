@@ -9,21 +9,21 @@ import UniformTypeIdentifiers
 @main
 struct ScreenshotTranslatorApp: App {
     init() {
-        // Preserve non-sensitive preferences when installing alongside 6.0.1 or 6.0.
+        // Preserve non-sensitive preferences when installing alongside earlier releases.
         let defaults = UserDefaults.standard
-        if !defaults.bool(forKey: "didMigrateV62") {
+        if !defaults.bool(forKey: "didMigrateV621") {
             let keys = ["autoOpenOverlay", "gameGlossary",
                         "autoDetectDialogs", "filterHudCounters", "regionProfilesV49",
                         "lightDialogOnlyV44", "translationFontSize", "overlayFontSize",
                         "overlayOpacity", "overlayTransparencyEnabled", "overlayAutoHide",
                         "overlayDarkTheme", "overlayFrame", "persistLocalCache"]
-            for domain in ["local.gl1ch.gametranslator.v61", "local.gl1ch.gametranslator.v601", "local.gl1ch.gametranslator.v60"] {
+            for domain in ["local.gl1ch.gametranslator.v62", "local.gl1ch.gametranslator.v61", "local.gl1ch.gametranslator.v601", "local.gl1ch.gametranslator.v60"] {
                 guard let source = defaults.persistentDomain(forName: domain) else { continue }
                 for key in keys where defaults.object(forKey: key) == nil {
                     if let value = source[key] { defaults.set(value, forKey: key) }
                 }
             }
-            defaults.set(true, forKey: "didMigrateV62")
+            defaults.set(true, forKey: "didMigrateV621")
         }
     }
     var body: some Scene {
@@ -80,12 +80,21 @@ struct ContentView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 10) {
-                Image(systemName: "character.bubble")
-                    .font(.system(size: 28, weight: .medium))
-                    .foregroundStyle(.blue)
+                if let iconURL = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"),
+                   let icon = NSImage(contentsOf: iconURL) {
+                    Image(nsImage: icon)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 44, height: 44)
+                        .accessibilityHidden(true)
+                } else {
+                    Image(systemName: "character.bubble")
+                        .font(.system(size: 28, weight: .medium))
+                        .foregroundStyle(.blue)
+                }
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Gl1ch Game Translator").font(.title2.bold())
-                    Text("Версія 6.2 · Створено Gl1ch").font(.caption).foregroundStyle(.secondary)
+                    Text("Версія 6.2.1 · Створено Gl1ch").font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
                 Label(live ? (translationPaused ? "Пауза" : "Активний") : "Зупинено",
@@ -153,7 +162,7 @@ struct ContentView: View {
         .sheet(isPresented: $showLicense) {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Gl1ch Game Translator").font(.title2.bold())
-                Text("Створено Gl1ch · Версія 6.2").foregroundStyle(.secondary)
+                Text("Створено Gl1ch · Версія 6.2.1").foregroundStyle(.secondary)
                 ScrollView {
                     Text(licenseContent).textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)

@@ -1,149 +1,96 @@
-# 🇺🇦 Gl1ch Overley Translator
+# 🇺🇦 Gl1ch Game Translator
 
-**Real-Time Ukrainian Game Translator for macOS**
+**Real-time Ukrainian game translator for macOS**
 
-Gl1ch Game Translator is an offline game translation application designed for Apple Silicon Macs. It automatically recognizes English text from game windows and translates it into Ukrainian in real time.
+Gl1ch Game Translator recognizes English text from game windows and translates it into Ukrainian locally on Apple Silicon Macs.
 
-## ✨ Features
+## What's new in 6.2.1
 
-- Real-time English-to-Ukrainian translation.
-- Fully Ukrainian user interface.
+- Branded Gl1ch macOS application icon for Finder and Dock.
+- Gl1ch logo in the main application window.
+- Updated installer, version metadata and documentation.
+- Compatible preferences can be carried over from version 6.2 and earlier supported releases.
+- Existing Ukrainian translation model and overlay features are retained.
+
+## Features
+
+- Real-time English-to-Ukrainian translation and Ukrainian user interface.
 - Offline translation without API keys or server rate limits.
-- NPC dialogue, quest and item description translation.
-- Floating, resizable translation overlay.
-- Adjustable background transparency.
-- Customizable text size and dark/light themes.
-- Editable screen capture regions.
-- HUD filtering.
-- Automatic overlay hiding.
-- Local translation cache.
-- No transmission of captured game text to external services.
+- NPC dialogues, quests and item descriptions.
+- Floating, resizable overlay with adjustable background transparency and opaque text.
+- Customizable font size and light/dark themes.
+- Editable capture regions, HUD filtering and automatic overlay hiding.
+- Optional local translation cache.
 
-## 💻 System Requirements
+## System requirements
 
 | Component | Requirement |
 |---|---|
-| Operating System | macOS 15 or later |
+| Operating system | macOS 15 or later |
 | Processor | Apple Silicon M1 or newer |
 | RAM | 8 GB recommended |
-| Python | 3.9 or later |
-| Internet | Required for initial setup |
+| Python | Native arm64 Python 3.9 or later |
+| Build tools | Xcode Command Line Tools with macOS SDK 15 or later |
+| Internet | Required for initial dependency and model downloads |
 
-## 📦 Installation
+## Installation
 
-### Step 1 — Download
+1. Download the ZIP package from [Releases](../../releases) and extract it to Downloads. Ensure all files, including `AppIcon.icns`, are together.
+2. If needed, install Xcode Command Line Tools:
 
-Download the latest release from the GitHub **Releases** section and extract the ZIP archive into your Downloads folder.
+   ```bash
+   xcode-select --install
+   ```
 
-### Step 2 — Install Xcode Command Line Tools
+3. Open Terminal and run:
 
-Open Terminal and run:
+   ```bash
+   cd ~/Downloads/Gl1ch_Game_Translator_v6.2.1_Ukrainian_Offline_Private
+   bash Install.command
+   ```
 
-```bash
-xcode-select --install
-```
+   If you downloaded the repository rather than the release ZIP, navigate to that extracted directory instead.
 
-Skip this step if Command Line Tools are already installed.
+4. The installer checks or installs local dependencies, reuses a valid existing Ukrainian model or downloads it, tests translation and builds the native application. Launch it using:
 
-### Step 3 — Install Gl1ch Game Translator
+   ```bash
+   open ~/Applications/"Gl1ch Game Translator 6.2.1.app"
+   ```
 
-Navigate to the extracted directory:
+5. Grant Screen & System Audio Recording permission in System Settings → Privacy & Security when prompted.
 
-```bash
-cd ~/Downloads/Gl1ch_Game_Translator_v6.2_Ukrainian_Offline_Private
-```
+The previous application is not deleted. The local model and Python environment are shared between versions. macOS may require a new screen recording permission.
 
-Run the installation script:
+## How to use
 
-```bash
-bash Install.command
-```
-
-The installer will automatically:
-
-- Install the required Python dependencies.
-- Download the Ukrainian translation model if needed.
-- Verify the local translation engine.
-- Build the native macOS application.
-
-### Step 4 — Launch the Application
-
-```bash
-open ~/Applications/"Gl1ch Game Translator 6.2.app"
-```
-
-### Step 5 — Grant Screen Recording Permission
-
-Navigate to:
-
-**System Settings → Privacy & Security → Screen & System Audio Recording**
-
-Enable permission for Gl1ch Game Translator.
-
-## 🎮 How to Use
-
-1. Launch your game.
-2. Open Gl1ch Game Translator.
-3. Select the game window.
-4. Choose the text capture regions.
-5. Start automatic translation.
-6. Customize the overlay position, size, transparency and font size.
+1. Launch the game and the translator.
+2. Confirm the required permission from the game's administration.
+3. Find and select the game window.
+4. Select text capture regions. Close dialogues before starting if background HUD filtering is enabled.
+5. Start translation and open an NPC dialogue or item description.
+6. Customize the overlay position, size, opacity and font.
 
 Use the translator only where screen capture and overlays are permitted by the game's rules.
 
-## 🧠 Offline Translation Engine
+## Offline engine and privacy
 
-The application uses a local English-to-Ukrainian translation model powered by CTranslate2 and SentencePiece.
+Apple Vision performs OCR. CTranslate2, SentencePiece and an Argos English-to-Ukrainian model perform local translation. Once dependencies and the model are installed, translation does not require an internet connection. Captured text is not sent to external translation services. The application does not modify game files, inject game code or automate gameplay.
 
-- No API keys.
-- No subscriptions.
-- No server rate limits.
-- No internet connection required for translation after setup.
+Translation accuracy depends on OCR and model quality.
 
-Translation accuracy may vary depending on OCR quality and the language model.
+## Technology stack
 
-## 🛠 Technology Stack
+Swift, SwiftUI, AppKit, ScreenCaptureKit, Apple Vision, Python, CTranslate2, SentencePiece and Argos Translate.
 
-- Swift
-- SwiftUI
-- AppKit
-- Apple Vision OCR
-- ScreenCaptureKit
-- Python
-- CTranslate2
-- SentencePiece
-- Argos Translate
+## Testing and status
 
-## 📋 Current Version
+Version **6.2.1** is under development. The icon structure, installation scripts and source archive have been checked. Native macOS compilation, the icon's appearance in Dock and real-world translation performance require testing on a Mac.
 
-**Version 6.2 — Ukrainian Offline Edition**
+## License
 
-The project is under active development. Native macOS compatibility and performance require further testing.
+Copyright © 2026 Gl1ch. **All rights reserved.**
 
-## 🔮 Development Roadmap
-
-- Improved OCR accuracy.
-- Better gaming terminology translation.
-- Optimized Apple Silicon performance.
-- Improved automatic dialogue detection.
-- Support for additional MMORPGs.
-- Enhanced overlay customization.
-
-## 🔒 Privacy
-
-Screen capture, text recognition and translation are processed locally on the user's Mac.
-
-The application does not modify game files, inject code into games or automate gameplay.
-
-## 📄 License
-
-Copyright © 2026 Gl1ch.
-
-**All Rights Reserved.**
-
-This project is distributed under a private personal-use license. Unauthorized copying, modification, redistribution and commercial use are prohibited under the applicable license terms.
-
-Third-party libraries and translation models remain subject to their respective licenses.
+This is a private personal-use project. See [LICENSE.txt](LICENSE.txt) and [COPYRIGHT.txt](COPYRIGHT.txt) for the applicable terms. Third-party components and translation models retain their own licenses.
 
 ---
 
