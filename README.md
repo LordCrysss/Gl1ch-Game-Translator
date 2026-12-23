@@ -1,4 +1,4 @@
-# 🇺🇦 Gl1ch Game Translator
+# 🇺🇦 Gl1ch Overley Translator
 
 **Real-Time Ukrainian Game Translator for macOS**
 
